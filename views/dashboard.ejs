@@ -1,13 +1,11 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dashboard</title>
-  </head>
+<%- include('./partials/head') %>
   <body>
-    <h1><%= user.username %>'s Dashboard</h1>
-    <p>Only signed-in users can see this page.</p>
-    <p><a href="/">Return home</a></p>
+    <%- include('./partials/nav') %>
+
+    <main>
+      <h1><%= user.username %>'s Dashboard</h1>
+      <p>Only signed-in users can see this page.</p>
+      <p><a href="/">Return home</a></p>
+    </main>
   </body>
 </html>

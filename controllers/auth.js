@@ -29,10 +29,10 @@ const signOut = (req, res) => {
 const signUp = async (req, res) => {
   const userInDatabase = await User.findOne({ username: req.body.username });
   if (userInDatabase) {
-    return res.send("Username already taken.");
+    return res.render('error.ejs', { message: 'Username already taken.' });
   }
   if (req.body.password !== req.body.confirmPassword) {
-  return res.send("Password and Confirm Password must match");
+  return res.render('error.ejs', { message: 'Passwords must match.' });
   }
   const hashedPassword = bcrypt.hashSync(req.body.password, 10);
   req.body.password = hashedPassword;
@@ -51,7 +51,7 @@ const signUp = async (req, res) => {
 const signIn = async (req, res) => {
     const userInDatabase = await User.findOne({ username: req.body.username });
     if (!userInDatabase) {
-        return res.send("Login failed. Please try again.");
+        return res.render('error.ejs', { message: 'Login failed. Please try again.' });
     }
     const validPassword = bcrypt.compareSync(
         req.body.password,
@@ -59,7 +59,7 @@ const signIn = async (req, res) => {
     );
 
     if (!validPassword) {
-        return res.send("Login failed. Please try again.");
+        return res.render('error.ejs', { message: 'Login failed. Please try again.' });
     }
 
     req.session.user = {

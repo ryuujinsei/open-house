@@ -15,7 +15,7 @@ const passUserToView = require('./middleware/pass-user-to-view')
 
 
 const authCtrl = require('./controllers/auth')
-
+const listingCtrl = require('./controllers/listing')
 
 // ---------- MONGODB CONNECTION ------------- //
 mongoose.connect(process.env.MONGODB_URI)
@@ -61,10 +61,20 @@ app.delete('/auth/sign-out', authCtrl.signOut)
 
 app.get('/dashboard',isSignedIn, authCtrl.showDashboard)
 
+app.get('/listings', listingCtrl.index)
+
+app.get('/listings/new', listingCtrl.showNewForm)
 
 
 
 
+
+
+
+
+app.get('/*splat', (req, res) => {
+    res.render('error.ejs', { message: '404 Page Not Found' })
+})
 
 // ------------ SERVER LISTENING ------------- //
 // Set the port from environment variable or default to 3000
