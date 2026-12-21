@@ -63,9 +63,17 @@ app.get('/dashboard',isSignedIn, authCtrl.showDashboard)
 
 app.get('/listings', listingCtrl.index)
 
-app.get('/listings/new', listingCtrl.showNewForm)
+app.get('/listings/new', isSignedIn, listingCtrl.showNewForm)
 
+app.post('/listings', isSignedIn, listingCtrl.create)
 
+app.get('/listings/:listingId', isSignedIn, listingCtrl.show)
+
+app.get('/listings/:listingId/edit', isSignedIn, listingCtrl.edit)
+
+app.put('/listings/:listingId', isSignedIn, listingCtrl.update)
+
+app.delete('/listings/:listingId', isSignedIn, listingCtrl.deleteListing)
 
 
 
