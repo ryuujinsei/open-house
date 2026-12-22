@@ -29,16 +29,17 @@ app.use(express.urlencoded({ extended: false }))
 app.use(methodOverride("_method"))
 app.use(express.static('public'))
 app.use(morgan('dev'))
-app.use(
-  session({
-    secret: process.env.SESSION_SECRET,
-    resave: false,
-    saveUninitialized: true,
-    store: MongoStore.create({
-      mongoUrl: process.env.MONGODB_URI,
-    }),
+app.use(session({
+  secret: process.env.SESSION_SECRET,
+  resave: false,
+  saveUninitialized: false,
+  cookie: {
+    maxAge: 1000 * 60 * 60 * 24 * 7
+  },
+  store: MongoStore.create({
+    mongoUrl: process.env.MONGODB_URI
   })
-);
+}))
 app.use(passUserToView);
 
 
@@ -67,13 +68,17 @@ app.get('/listings/new', isSignedIn, listingCtrl.showNewForm)
 
 app.post('/listings', isSignedIn, listingCtrl.create)
 
-app.get('/listings/:listingId', isSignedIn, listingCtrl.show)
+app.get('/listings/:listingId', listingCtrl.show)
 
 app.get('/listings/:listingId/edit', isSignedIn, listingCtrl.edit)
 
 app.put('/listings/:listingId', isSignedIn, listingCtrl.update)
 
 app.delete('/listings/:listingId', isSignedIn, listingCtrl.deleteListing)
+
+app.post('/listings/:listingId/favorites', isSignedIn, listingCtrl.favorite)
+
+app.delete('/listings/:listingId/favorites', isSignedIn, listingCtrl.unfavorite)
 
 
 

@@ -3,10 +3,10 @@
 /* Color palette */
 
 html {
-    --primary: #005f73;
-    --secondary: #001219;
-    --accent: #ee9b00;
-    --background: #f7f8f5;
+    --primary: #003049;
+    --secondary: #780000;
+    --accent: #c1121f;
+    --background: #fdf0d5;
     --surface: #ffffff;
     --text: #001219;
     --border: #d4ded9;
@@ -171,4 +171,11 @@ nav button {
 
 .delete-button {
     background: var(--danger);
+}
+
+.badge {
+    background: var(--accent);
+    color: var(--text);
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.5rem;
 }

@@ -1,5 +1,6 @@
 const User = require("../models/user.js");
 const bcrypt = require("bcrypt");
+const Listing = require('../models/listing')
 
 
 
@@ -71,14 +72,9 @@ const signIn = async (req, res) => {
     });
 };
 
-const showDashboard = (req, res) => {
-    if (!req.session.user) {
-        return res.redirect('/auth/sign-in')
-    }
-
-    res.render('dashboard.ejs', {
-        user: req.session.user
-    })
+const showDashboard = async (req, res) => {
+    const favoriteListings = await Listing.find({ favoritedByUsers: req.session.user._id })
+    res.render('dashboard.ejs', { favoriteListings: favoriteListings })
 }
 
 
